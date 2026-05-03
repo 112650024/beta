@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f4fbf6" />
+    <meta
+      name="description"
+      content="CGM 血糖管理 App 的 Web 展示版，包含首頁、AI 洞察、貝友友善地圖與社群。"
+    />
+    <title>Beta｜不只控糖，更懂你的生活</title>
+    <link rel="manifest" href="./manifest.json" />
+    <link rel="icon" href="./assets/icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell" aria-label="Beta 網頁示範版">
+      <section class="phone">
+        <div class="brand-mark"><span>Beta</span><span class="brand-tag">CGM</span></div>
+        <div class="status-pill">示範版</div>
+        <div id="screen" class="screen" aria-live="polite"></div>
+        <nav class="tab-bar" aria-label="主要頁籤">
+          <button class="tab-button active" type="button" data-screen="home">
+            <span class="tab-icon">⌂</span>
+            <span>首頁</span>
+          </button>
+          <button class="tab-button" type="button" data-screen="ai">
+            <span class="tab-icon">✦</span>
+            <span>AI</span>
+          </button>
+          <button class="tab-button" type="button" data-screen="record">
+            <span class="tab-icon">🍴</span>
+            <span>紀錄</span>
+          </button>
+          <button class="tab-button" type="button" data-screen="map">
+            <span class="tab-icon">⌖</span>
+            <span>地圖</span>
+          </button>
+          <button class="tab-button" type="button" data-screen="community">
+            <span class="tab-icon">☻</span>
+            <span>社群</span>
+          </button>
+        </nav>
+      </section>
+    </main>
+
+    <div class="dev-popup-root" hidden aria-hidden="true">
+      <div class="dev-popup-backdrop" data-popup-close></div>
+      <div class="dev-popup" role="dialog" aria-modal="true" aria-labelledby="dev-popup-title">
+        <div class="dev-popup-emoji">🛠️</div>
+        <h3 id="dev-popup-title">這個功能還在開發中</h3>
+        <p>Beta 還是雛形，這個按鈕還沒做完。</p>
+        <p class="dev-popup-cta">如果你喜歡我們的方向，<strong>請給我們鼓勵、投我們一票！</strong></p>
+        <button class="dev-popup-vote" type="button" data-popup-close>給 Beta 一個鼓勵！</button>
+        <button class="dev-popup-close" type="button" data-popup-close aria-label="關閉">×</button>
+      </div>
+    </div>
+
+    <div class="medical-popup-root" hidden aria-hidden="true">
+      <div class="medical-popup-backdrop" data-popup-close></div>
+      <div class="medical-popup" role="alertdialog" aria-modal="true" aria-labelledby="medical-popup-title">
+        <div class="medical-popup-icon" aria-hidden="true">⚠️</div>
+        <h3 id="medical-popup-title">血糖超出建議範圍</h3>
+        <p class="medical-popup-reading">目前血糖 <strong>202 mg/dL</strong>，已高於 180 警戒線。</p>
+        <ul class="medical-popup-steps">
+          <li>立即補充水分（白開水），避免含糖飲料</li>
+          <li>若你有依醫師指示的高血糖處理方案，請依照執行</li>
+          <li>持續高於 250 mg/dL 或出現噁心、意識模糊、呼吸異常，<strong>請立即就醫或聯絡照護者</strong></li>
+        </ul>
+        <p class="medical-popup-disclaimer">Beta 為健康管理工具，不取代醫療診斷。</p>
+        <div class="medical-popup-actions">
+          <button class="medical-popup-secondary" type="button" data-popup-close>我知道了</button>
+          <a class="medical-popup-primary" href="tel:119" data-popup-close>撥打 119</a>
+        </div>
+        <button class="dev-popup-close medical-popup-close" type="button" data-popup-close aria-label="關閉">×</button>
+      </div>
+    </div>
+
+    <script src="./app.js" type="module"></script>
+  </body>
+</html>
